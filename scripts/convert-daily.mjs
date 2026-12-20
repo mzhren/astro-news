@@ -5,7 +5,8 @@
 // 规则：
 //   - 输出 src/content/articles/ai-daily-<date>/index.mdx，已存在则跳过
 //   - isMainHeadline: true（每期日报即当天主推）；category: tech-frontier
-//   - editorNote/description 取自「主题」行；publishedTime = 当日北京时间 08:00
+//   - editorNote/description 取自「主题」行或「本期主线」；publishedTime：当天转换取 now-30min，
+//     补录往期（日期早于今天）取该期日期的北京时间 08:00
 //   - 封面从内置占位图列表按日期轮换
 
 import fs from "node:fs";
@@ -97,8 +98,11 @@ for (const file of targets) {
 
   const issueNo = (titleLine.match(/（(.+?)）/) || [])[1] ?? "";
   const cover = covers[Math.abs(date.split("-").join("")) % covers.length];
-  // 发布时间取当前时刻（确保为过去时间，否则文章会被「只显示已发布」规则过滤）
-  const publishedTime = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+  // 发布时间：当天转换取当前时刻减 30 分钟（确保为过去时间，否则文章会被「只显示已发布」规则过滤）；
+  // 补录往期日报则取该期日期的北京时间 08:00（同样是过去时间），避免多篇补录全被打上转换当天的日期
+  const todayBJ = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
+  const publishedTime =
+    date < todayBJ ? `${date}T00:00:00.000Z` : new Date(Date.now() - 30 * 60 * 1000).toISOString();
 
   const metaSrc = theme || intro || title;
   const desc = metaSrc.slice(0, 157) + (metaSrc.length > 157 ? "…" : "");
