@@ -14,18 +14,18 @@ import path from "node:path";
 
 const root = process.cwd();
 const covers = [
-  "a-function-s-existential-crisis-cover.avif",
-  "top-5-web-development-frameworks-for-2025-cover.avif",
-  "why-does-this-hate-me-demystifying-java-script-s-this-cover.avif",
-  "understanding-java-script-closures-cover.avif",
-  "promises-in-javascript-trust-issues-in-code-cover.avif",
-  "mastering-time-management-cover.avif",
-  "the-basics-of-personal-finance-cover.avif",
-  "exploring-the-benefits-of-daily-meditation-cover.avif",
-  "the-benefits-of-meditation-cover.avif",
-  "10-tips-for-better-time-management-cover.avif",
-  "how-to-build-a-capsule-wardrobe-cover.avif",
-  "the-art-of-minimalist-living-cover.avif",
+  "ai-cover-01-neural.webp",
+  "ai-cover-02-chip.webp",
+  "ai-cover-03-waves.webp",
+  "ai-cover-04-agents.webp",
+  "ai-cover-05-data.webp",
+  "ai-cover-06-globe.webp",
+  "ai-cover-07-orbits.webp",
+  "ai-cover-08-radar.webp",
+  "ai-cover-09-hex.webp",
+  "ai-cover-10-blocks.webp",
+  "ai-cover-11-beams.webp",
+  "ai-cover-12-code.webp",
 ];
 
 const targets = [];
